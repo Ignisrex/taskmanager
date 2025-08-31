@@ -29,7 +29,7 @@ class GlobalExceptionHandler {
     @ExceptionHandler(Exception::class)
     fun handleGenericException(ex: Exception): ResponseEntity<Map<String, String>> {
         //todo: log the exception
-        val error = mapOf("error" to "An unexpected error occurred")
+        val error = mapOf("error" to (ex.message ?: "An unexpected error occurred"))
         return ResponseEntity.status(500).body(error)
     }
 }
